@@ -11,7 +11,9 @@ class PendaftaranEventController extends Controller
 {
     $daftar = PendaftaranEvent::create([
         'user_id' => $request->user_id,
-        'event_id' => $request->event_id
+        'event_id' => $request->event_id,
+        'tanggal_daftar' => now(),
+        'status_pendaftaran' => 'pending'
     ]);
 
     return response()->json([

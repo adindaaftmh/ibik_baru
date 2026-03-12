@@ -13,6 +13,8 @@ class PendaftaranEvent extends Model
 
     protected $fillable = [
         'user_id',
-        'event_id'
+        'event_id',
+        'tanggal_daftar',
+        'status_pendaftaran'
     ];
 }
