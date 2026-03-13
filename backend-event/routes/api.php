@@ -5,7 +5,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\PendaftaranEventController;
-
+use App\Http\Controllers\KontakEventController;
+use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\MetodePembayaranController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -30,3 +32,16 @@ Route::put('/event/{id}', [EventController::class, 'update']);
 Route::delete('/event/{id}', [EventController::class, 'destroy']);
 
 Route::post('/daftar-event', [PendaftaranEventController::class, 'store']);
+
+Route::post('/kontak-event',[KontakEventController::class,'store']);
+Route::get('/kontak-event',[KontakEventController::class,'index']);
+Route::put('/kontak-event/{id}',[KontakEventController::class,'update']);
+
+Route::get('/pembayaran', [PembayaranController::class, 'index']);
+Route::post('/pembayaran', [PembayaranController::class, 'store']);
+Route::get('/pembayaran/{id}', [PembayaranController::class, 'show']);
+Route::put('/pembayaran/{id}/verifikasi', [PembayaranController::class, 'verifikasi']);
+
+Route::get('/metode-pembayaran', [MetodePembayaranController::class, 'index']);
+Route::post('/metode-pembayaran', [MetodePembayaranController::class, 'store']);
+Route::get('/metode-pembayaran/{id}', [MetodePembayaranController::class, 'show']);

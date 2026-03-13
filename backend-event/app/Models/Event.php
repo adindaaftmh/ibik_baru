@@ -15,6 +15,7 @@ class Event extends Model
     'kategori_id',
     'deskripsi',
     'tanggal',
-    'lokasi'
+    'lokasi',
+    'foto_event'
 ];
 }
